@@ -1,16 +1,24 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, useSpring } from 'framer-motion';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 
 const CustomCursor = () => {
   const [isHovered, setIsHovered] = useState(false);
+  const hasFinePointer = useMediaQuery('(hover: hover) and (pointer: fine)');
   
   const mouseX = useSpring(0, { stiffness: 400, damping: 35 });
   const mouseY = useSpring(0, { stiffness: 400, damping: 35 });
 
   useEffect(() => {
+    if (!hasFinePointer) return undefined;
+    let frame = 0;
+
     const handleMouseMove = (e) => {
-      mouseX.set(e.clientX);
-      mouseY.set(e.clientY);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        mouseX.set(e.clientX);
+        mouseY.set(e.clientY);
+      });
     };
 
     const handleMouseOver = (e) => {
@@ -29,10 +37,13 @@ const CustomCursor = () => {
     window.addEventListener('mouseover', handleMouseOver);
 
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseover', handleMouseOver);
     };
-  }, [mouseX, mouseY]);
+  }, [hasFinePointer, mouseX, mouseY]);
+
+  if (!hasFinePointer) return null;
 
   return (
     <>

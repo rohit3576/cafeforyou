@@ -31,12 +31,12 @@
     100% { opacity: 1; }
   }
   @keyframes slideUp {
-    0% { transform: translateY(40px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
+    0% { transform: translate3d(0, 40px, 0); opacity: 0; }
+    100% { transform: translate3d(0, 0, 0); opacity: 1; }
   }
   @keyframes slowZoom {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.15); }
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(0, 0, 0) scale(1.08); }
   }
   @keyframes steam {
     0% { transform: translateY(0) scale(1); opacity: 0; }
@@ -48,9 +48,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    cursor: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
   }
   
   body {
@@ -69,7 +69,7 @@
 
 @layer components {
   .cinematic-overlay {
-    background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.8) 100%);
+    background: linear-gradient(to bottom, rgba(0,0,0,0.24) 0%, rgba(0,0,0,0.5) 48%, rgba(0,0,0,0.82) 100%);
   }
   
   .grain {
@@ -80,12 +80,14 @@
     width: 100%;
     z-index: 50;
     pointer-events: none;
-    opacity: 0.04;
+    opacity: 0.025;
     background-image: url("https://grainy-gradients.vercel.app/noise.svg");
   }
 
   .premium-button {
-    @apply relative overflow-hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] px-10 py-5 font-sans text-[10px] uppercase tracking-[0.3em] font-bold border;
+    @apply relative overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] px-10 py-5 font-sans text-[10px] uppercase tracking-[0.3em] font-bold border;
+    min-height: 48px;
+    touch-action: manipulation;
   }
 
   .premium-button-fill {
@@ -109,7 +111,7 @@
   }
 
   .glass {
-    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl;
+    @apply bg-white/5 border border-white/10;
   }
 
   .reveal-image-container {
@@ -132,6 +134,83 @@
 
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+.hero-bg-layer,
+.hero-media {
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-bg-layer {
+  will-change: transform;
+}
+
+img {
+  content-visibility: auto;
+}
+
+@media (pointer: fine) {
+  html {
+    cursor: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .premium-button:hover {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor,
+  .custom-cursor-dot {
+    display: none;
+  }
+
+  .grain {
+    opacity: 0.018;
+  }
+
+  .premium-button {
+    @apply px-7 py-4;
+    letter-spacing: 0.2em;
+  }
+
+  .premium-button-fill,
+  .premium-button:hover .premium-button-fill {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --spacing-section-mobile: 5rem;
+  }
+
+  .hero-section {
+    min-height: 100svh;
+    min-height: 100dvh;
+  }
+
+  .cinematic-overlay {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.32) 0%, rgba(0,0,0,0.48) 42%, rgba(0,0,0,0.88) 100%);
+  }
+
+  .animate-slow-zoom {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
   }
 }
 

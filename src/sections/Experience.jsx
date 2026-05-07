@@ -1,4 +1,3 @@
-import React from 'react';
 import Section from '../components/Section';
 import { motion } from 'framer-motion';
 import { Wifi, Music, Coffee, Briefcase } from 'lucide-react';
@@ -37,17 +36,18 @@ const Experience = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -15 }}
-              className="relative p-12 bg-cream/40 border border-tan/10 backdrop-blur-sm group hover:bg-cream hover:shadow-[0_30px_60px_-15px_rgba(26,15,10,0.1)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              transition={{ duration: 0.55, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.99 }}
+              className="relative p-8 sm:p-10 lg:p-12 bg-cream/60 border border-tan/10 group hover:bg-cream md:hover:shadow-[0_18px_42px_-22px_rgba(26,15,10,0.24)] transition-[background-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
             >
               <div className="absolute top-0 left-0 w-full h-[2px] bg-tan scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
               
-              <div className="w-16 h-16 bg-espresso flex items-center justify-center rounded-sm mb-10 group-hover:bg-tan transition-colors duration-500">
+              <div className="w-16 h-16 bg-espresso flex items-center justify-center rounded-sm mb-8 md:mb-10 group-hover:bg-tan transition-colors duration-300">
                 <motion.div
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.8 }}
-                  className="group-hover:text-espresso transition-colors duration-500"
+                  whileHover={{ rotate: 90 }}
+                  transition={{ duration: 0.3 }}
+                  className="group-hover:text-espresso transition-colors duration-300"
                 >
                   {exp.icon}
                 </motion.div>
@@ -58,7 +58,7 @@ const Experience = () => {
                 {exp.desc}
               </p>
 
-              <div className="mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <div className="mt-8 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300">
                 <span className="font-sans text-[9px] uppercase tracking-[0.3em] text-tan border-b border-tan pb-1">Learn More</span>
               </div>
             </motion.div>

@@ -1,9 +1,8 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 
 const Steam = () => {
   return (
-    <div className="absolute -top-20 left-1/2 -translate-x-1/2 flex gap-4 pointer-events-none">
+    <div className="absolute -top-20 left-1/2 -translate-x-1/2 hidden md:flex gap-4 pointer-events-none">
       {[...Array(3)].map((_, i) => (
         <motion.div
           key={i}
@@ -20,7 +19,7 @@ const Steam = () => {
             delay: i * 1.2,
             ease: "easeInOut",
           }}
-          className="w-8 h-20 bg-white/20 blur-xl rounded-full"
+          className="w-6 h-20 bg-white/20 rounded-full"
         />
       ))}
     </div>
